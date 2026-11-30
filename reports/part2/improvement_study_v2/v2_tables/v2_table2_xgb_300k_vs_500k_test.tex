@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Held-Out CICIDS Test Comparison: XGBoost 300K vs. 500K (alpha=0.5, seed 42) under Argmax and Frozen Validation Tau*.}
+\label{tab:v2_xgb_500k}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Config & Macro F1 & Weighted F1 & Tau & Bin Prec & Bin Rec & Bin F1 & Bin AP \\
+\midrule
+XGB 300K (a=0.5) Default Argmax & 0.5361 & 0.9771 & argmax & 0.9816 & 0.8862 & 0.9315 & 0.9542 \\
+XGB 300K (a=0.5) + Val Tau* & 0.5361 & 0.9771 & 0.6000 & 0.9925 & 0.9343 & 0.9625 & 0.9542 \\
+XGB 500K (a=0.5) Default Argmax & 0.5584 & 0.9616 & argmax & 0.9630 & 0.7468 & 0.8412 & 0.9603 \\
+XGB 500K (a=0.5) + Val Tau* & 0.5584 & 0.9616 & 0.5400 & 0.9757 & 0.9402 & 0.9576 & 0.9603 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

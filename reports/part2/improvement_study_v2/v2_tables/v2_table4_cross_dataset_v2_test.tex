@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Zero-Shot Cross-Dataset Test Transfer with Source-Validation Thresholds (CICIDS <-> UNSW).}
+\label{tab:v2_cross_dataset}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Direction & Model & Rule & Source Tau & Precision & Recall & Binary F1 & Binary AP & FPR Pct \\
+\midrule
+CICIDS -> UNSW & RF Improved (alpha=0.5, 500K) & source\_argmax & argmax & 0.0009 & 0.0001 & 0.0001 & 0.0393 & 0.4800 \\
+CICIDS -> UNSW & RF Improved (alpha=0.5, 500K) & source\_val\_tau & 0.4400 & 0.0073 & 0.0439 & 0.0125 & 0.0393 & 47.2000 \\
+CICIDS -> UNSW & XGB Improved (alpha=0.5, 300K) & source\_argmax & argmax & 0.0296 & 0.1133 & 0.0469 & 0.0533 & 29.4200 \\
+CICIDS -> UNSW & XGB Improved (alpha=0.5, 300K) & source\_val\_tau & 0.6000 & 0.0318 & 0.1032 & 0.0486 & 0.0533 & 24.8700 \\
+CICIDS -> UNSW & XGB Improved (alpha=0.5, 500K) & source\_argmax & argmax & 0.0160 & 0.0361 & 0.0222 & 0.0493 & 17.5700 \\
+CICIDS -> UNSW & XGB Improved (alpha=0.5, 500K) & source\_val\_tau & 0.5400 & 0.0158 & 0.0350 & 0.0217 & 0.0493 & 17.2900 \\
+CICIDS -> UNSW & MLP Improved (alpha=0.25, 300K) & source\_argmax & argmax & 0.0980 & 0.1845 & 0.1280 & 0.0945 & 13.4300 \\
+CICIDS -> UNSW & MLP Improved (alpha=0.25, 300K) & source\_val\_tau & 0.7000 & 0.0926 & 0.1379 & 0.1108 & 0.0945 & 10.6900 \\
+CICIDS -> UNSW & RF Baseline (100K, weighted) & source\_argmax & argmax & 0.0059 & 0.0016 & 0.0025 & 0.0412 & 2.1300 \\
+CICIDS -> UNSW & RF Baseline (100K, weighted) & source\_val\_tau & 0.7100 & 0.0041 & 0.0003 & 0.0006 & 0.0412 & 0.6700 \\
+UNSW -> CICIDS & RF Baseline (UNSW full, weighted) & source\_argmax & argmax & 0.0118 & 0.0358 & 0.0177 & 0.0910 & 30.9200 \\
+UNSW -> CICIDS & RF Baseline (UNSW full, weighted) & source\_val\_tau & 0.8800 & 0.0208 & 0.0147 & 0.0173 & 0.0910 & 7.1600 \\
+CICIDS -> UNSW & XGB Baseline (100K, weighted) & source\_argmax & argmax & 0.0672 & 0.3352 & 0.1119 & 0.0640 & 36.8400 \\
+CICIDS -> UNSW & XGB Baseline (100K, weighted) & source\_val\_tau & 0.9100 & 0.0747 & 0.1592 & 0.1017 & 0.0640 & 15.6100 \\
+UNSW -> CICIDS & XGB Baseline (UNSW full, weighted) & source\_argmax & argmax & 0.0978 & 0.8136 & 0.1746 & 0.0976 & 77.4800 \\
+UNSW -> CICIDS & XGB Baseline (UNSW full, weighted) & source\_val\_tau & 0.9600 & 0.0200 & 0.0129 & 0.0157 & 0.0976 & 6.5400 \\
+CICIDS -> UNSW & MLP Baseline (100K, weighted) & source\_argmax & argmax & 0.0849 & 0.8195 & 0.1538 & 0.0676 & 69.9500 \\
+CICIDS -> UNSW & MLP Baseline (100K, weighted) & source\_val\_tau & 0.9900 & 0.0530 & 0.2906 & 0.0896 & 0.0676 & 41.0900 \\
+UNSW -> CICIDS & MLP Baseline (UNSW full, weighted) & source\_argmax & argmax & 0.0619 & 0.1806 & 0.0922 & 0.0788 & 28.2900 \\
+UNSW -> CICIDS & MLP Baseline (UNSW full, weighted) & source\_val\_tau & 0.9900 & 0.0166 & 0.0295 & 0.0213 & 0.0788 & 18.0600 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

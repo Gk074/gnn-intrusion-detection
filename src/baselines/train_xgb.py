@@ -108,7 +108,7 @@ def main() -> None:
 
     split_name = args.split_name if args.split_name else resolve_split_name(dataset_norm)
     data_root = args.data_root if args.data_root is not None else resolve_default_data_root(dataset_norm)
-    loader = DataLoader(data_root=data_root, split_name=split_name)
+    loader = DataLoader(data_root=data_root, split_name=split_name, seed=args.seed)
 
     X_train, y_train_multi, train_meta = loader.load_training(max_samples=args.max_samples)
     y_train_bin = (y_train_multi != loader.benign_id).astype(np.int64)

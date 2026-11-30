@@ -1,0 +1,42 @@
+\begin{table*}[t]
+\centering
+\caption{Operational False-Positive Rate Evaluation on Held-Out CICIDS Test (4,475,000 Flows; Thresholds Frozen on Validation).}
+\label{tab:v2_operational_fpr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Rule & Threshold & Test FPR Pct & Precision & Recall & Binary F1 & FP & FN & Alert Pct \\
+\midrule
+RF Improved (alpha=0.5, 500K) & multiclass\_argmax & argmax != 0 & 0.1890 & 0.9804 & 0.9163 & 0.9473 & 7665 & 35057 & 8.7500 \\
+RF Improved (alpha=0.5, 500K) & fpr\_0.1pct & 0.6314 & 0.0940 & 0.9898 & 0.8778 & 0.9304 & 3807 & 51196 & 8.3000 \\
+RF Improved (alpha=0.5, 500K) & fpr\_0.5pct & 0.3078 & 0.5960 & 0.9425 & 0.9466 & 0.9446 & 24172 & 22350 & 9.4000 \\
+RF Improved (alpha=0.5, 500K) & fpr\_1.0pct & 0.2248 & 1.0810 & 0.9007 & 0.9498 & 0.9246 & 43853 & 21045 & 9.8700 \\
+XGB Improved (alpha=0.5, 300K) & multiclass\_argmax & argmax != 0 & 0.1720 & 0.9816 & 0.8862 & 0.9315 & 6958 & 47671 & 8.4500 \\
+XGB Improved (alpha=0.5, 300K) & fpr\_0.1pct & 0.5975 & 0.0790 & 0.9919 & 0.9347 & 0.9625 & 3191 & 27331 & 8.8200 \\
+XGB Improved (alpha=0.5, 300K) & fpr\_0.5pct & 0.3507 & 0.3270 & 0.9673 & 0.9367 & 0.9518 & 13251 & 26509 & 9.0600 \\
+XGB Improved (alpha=0.5, 300K) & fpr\_1.0pct & 0.2824 & 0.8290 & 0.9211 & 0.9374 & 0.9292 & 33617 & 26235 & 9.5200 \\
+XGB Improved (alpha=0.5, 500K) & multiclass\_argmax & argmax != 0 & 0.2960 & 0.9630 & 0.7468 & 0.8412 & 12021 & 106066 & 7.2600 \\
+XGB Improved (alpha=0.5, 500K) & fpr\_0.1pct & 0.5981 & 0.1650 & 0.9833 & 0.9380 & 0.9601 & 6689 & 25968 & 8.9300 \\
+XGB Improved (alpha=0.5, 500K) & fpr\_0.5pct & 0.3343 & 0.6140 & 0.9408 & 0.9444 & 0.9426 & 24897 & 23303 & 9.3900 \\
+XGB Improved (alpha=0.5, 500K) & fpr\_1.0pct & 0.2675 & 0.9310 & 0.9130 & 0.9455 & 0.9290 & 37747 & 22805 & 9.6900 \\
+MLP Improved (alpha=0.25, 300K) & multiclass\_argmax & argmax != 0 & 0.0820 & 0.9915 & 0.9244 & 0.9568 & 3336 & 31666 & 8.7300 \\
+MLP Improved (alpha=0.25, 300K) & fpr\_0.1pct & 0.9828 & 0.0210 & 0.9976 & 0.8513 & 0.9187 & 868 & 62268 & 7.9900 \\
+MLP Improved (alpha=0.25, 300K) & fpr\_0.5pct & 0.1951 & 0.3230 & 0.9675 & 0.9298 & 0.9483 & 13090 & 29396 & 8.9900 \\
+MLP Improved (alpha=0.25, 300K) & fpr\_1.0pct & 0.0927 & 0.8020 & 0.9232 & 0.9345 & 0.9288 & 32550 & 27434 & 9.4700 \\
+RF Weighted Baseline (alpha=1.0, 100K) & multiclass\_argmax & argmax != 0 & 23.2310 & 0.2890 & 0.9145 & 0.4392 & 942294 & 35790 & 29.6200 \\
+RF Weighted Baseline (alpha=1.0, 100K) & fpr\_0.1pct & 0.8066 & 0.0900 & 0.9860 & 0.6166 & 0.7587 & 3661 & 160582 & 5.8500 \\
+RF Weighted Baseline (alpha=1.0, 100K) & fpr\_0.5pct & 0.7418 & 0.4330 & 0.9395 & 0.6521 & 0.7698 & 17573 & 145727 & 6.5000 \\
+RF Weighted Baseline (alpha=1.0, 100K) & fpr\_1.0pct & 0.7115 & 0.8740 & 0.8898 & 0.6837 & 0.7733 & 35450 & 132474 & 7.1900 \\
+XGB Weighted Baseline (alpha=1.0, 100K) & multiclass\_argmax & argmax != 0 & 26.9550 & 0.2683 & 0.9572 & 0.4191 & 1093344 & 17925 & 33.3900 \\
+XGB Weighted Baseline (alpha=1.0, 100K) & fpr\_0.1pct & 0.9479 & 0.1760 & 0.9803 & 0.8478 & 0.9092 & 7125 & 63765 & 8.0900 \\
+XGB Weighted Baseline (alpha=1.0, 100K) & fpr\_0.5pct & 0.8490 & 0.5910 & 0.9418 & 0.9267 & 0.9342 & 23983 & 30716 & 9.2100 \\
+XGB Weighted Baseline (alpha=1.0, 100K) & fpr\_1.0pct & 0.8203 & 1.0330 & 0.9026 & 0.9273 & 0.9148 & 41909 & 30457 & 9.6200 \\
+MLP Weighted Baseline (alpha=1.0, 100K) & multiclass\_argmax & argmax != 0 & 43.3660 & 0.1891 & 0.9793 & 0.3170 & 1758987 & 8669 & 48.4700 \\
+MLP Weighted Baseline (alpha=1.0, 100K) & fpr\_0.1pct & 1.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0 & 418823 & 0.0000 \\
+MLP Weighted Baseline (alpha=1.0, 100K) & fpr\_0.5pct & 0.9948 & 0.3240 & 0.9673 & 0.9293 & 0.9479 & 13154 & 29604 & 8.9900 \\
+MLP Weighted Baseline (alpha=1.0, 100K) & fpr\_1.0pct & 0.9814 & 0.7920 & 0.9238 & 0.9306 & 0.9272 & 32142 & 29066 & 9.4300 \\
+E-GraphSAGE+Attention (seed0/summary, full) & multiclass\_argmax & argmax != 0 (no saved proba) & 0.6630 & 0.9376 & 0.9654 & 0.9513 & 26901 & 14472 & 9.6400 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

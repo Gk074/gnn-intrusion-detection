@@ -123,7 +123,7 @@ def main() -> None:
     # Resolve the appropriate sub-directory for the selected dataset.
     split_name = args.split_name if args.split_name else resolve_split_name(dataset_norm)
     data_root = args.data_root if args.data_root is not None else resolve_default_data_root(dataset_norm)
-    loader = DataLoader(data_root=data_root, split_name=split_name)
+    loader = DataLoader(data_root=data_root, split_name=split_name, seed=args.seed)
 
     # ---------------------------------------------------------------------
     # Load training data (may be subsampled via ``--max_samples``)

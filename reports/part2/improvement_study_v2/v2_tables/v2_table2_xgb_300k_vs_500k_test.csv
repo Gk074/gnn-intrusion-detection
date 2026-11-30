@@ -1,0 +1,5 @@
+Config,Macro_F1,Weighted_F1,Tau,Bin_Prec,Bin_Rec,Bin_F1,Bin_AP
+XGB 300K (a=0.5) Default Argmax,0.5361,0.9771,argmax,0.9816,0.8862,0.9315,0.9542
+XGB 300K (a=0.5) + Val Tau*,0.5361,0.9771,0.6,0.9925,0.9343,0.9625,0.9542
+XGB 500K (a=0.5) Default Argmax,0.5584,0.9616,argmax,0.963,0.7468,0.8412,0.9603
+XGB 500K (a=0.5) + Val Tau*,0.5584,0.9616,0.54,0.9757,0.9402,0.9576,0.9603

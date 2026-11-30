@@ -187,3 +187,37 @@ def test_real_cicids_episode_integrity_if_present():
     assert train_files.isdisjoint(val_files)
     assert train_files.isdisjoint(test_files)
     assert val_files.isdisjoint(test_files)
+
+
+def test_fixed_fpr_threshold_selection_respects_budget():
+    from scripts.run_operational_fpr_analysis import _eval_at_threshold, _select_tau_for_target_fpr
+
+    rng = np.random.default_rng(123)
+    y_bin = np.array([0] * 1000 + [1] * 200, dtype=np.int64)
+    scores = np.concatenate([rng.uniform(0.0, 0.7, size=1000), rng.uniform(0.5, 1.0, size=200)])
+    for target in (0.001, 0.005, 0.01):
+        tau = _select_tau_for_target_fpr(y_bin, scores, target)
+        ev = _eval_at_threshold(y_bin, scores, tau)
+        assert ev["fpr"] <= target + 1e-12
+
+
+def test_global_stratified_sampler_distinct_replicates(tmp_path: Path):
+    from scripts.run_independent_replicates import _draw_global_stratified_sample, _matrix_sha256
+
+    graph_dir = tmp_path / "graphs"
+    graph_dir.mkdir()
+    rng = np.random.default_rng(0)
+    files = []
+    for i in range(4):
+        p = graph_dir / f"train_graph_{i:05d}.npz"
+        x = rng.normal(size=(50, 39)).astype(np.float32)
+        y = np.array([0] * 35 + [1] * 10 + [2] * 5, dtype=np.int64)
+        np.savez(p, edge_index=np.zeros((2, 50), dtype=np.int64), edge_attr=x, edge_attack=y, edge_label=(y != 0).astype(np.int64))
+        files.append(p)
+
+    counts = {0: 140, 1: 40, 2: 20}
+    x42, y42, g42, e42 = _draw_global_stratified_sample(files, counts, 60, 42)
+    x43, y43, g43, e43 = _draw_global_stratified_sample(files, counts, 60, 43)
+    assert x42.shape == (60, 39)
+    assert _matrix_sha256(x42, y42) != _matrix_sha256(x43, y43)
+    assert set(zip(g42.tolist(), e42.tolist())) != set(zip(g43.tolist(), e43.tolist()))

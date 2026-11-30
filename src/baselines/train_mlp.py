@@ -157,7 +157,7 @@ def main() -> None:
     dataset_norm = normalize_dataset_name(args.dataset)
     split_name = args.split_name if args.split_name else resolve_split_name(dataset_norm)
     data_root = args.data_root if args.data_root is not None else resolve_default_data_root(dataset_norm)
-    loader = DataLoader(data_root=data_root, split_name=split_name)
+    loader = DataLoader(data_root=data_root, split_name=split_name, seed=args.seed)
     X_train_np, y_train_np, train_meta = loader.load_training(max_samples=args.max_samples)
     X_val_np, y_val_multi_np, y_val_binary_np = loader.load_split("val")
     # Load validation IDs for export - some mock loaders used in tests may not

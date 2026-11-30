@@ -40,17 +40,26 @@ def _audit_single_dir(run_dir: Path) -> Dict[str, Any]:
     elif "evaluation" in payload:
         reported = payload["evaluation"]
         metrics_key = "evaluation"
+    elif "n_samples" in payload:
+        reported = payload
+        metrics_key = "binary_transfer"
     else:
-        raise KeyError(f"Neither 'validation' nor 'evaluation' found in {metrics_path}")
+        raise KeyError(f"Neither 'validation', 'evaluation', nor binary 'n_samples' found in {metrics_path}")
 
     npz = np.load(npz_path, allow_pickle=False)
-    y_true = npz["y_true_multiclass"].astype(np.int64)
-    y_pred = npz["y_pred_multiclass"].astype(np.int64)
     y_bin_true = npz["y_true_binary"].astype(np.int64)
     y_bin_pred = npz["y_pred_binary"].astype(np.int64)
-    y_proba = npz["y_proba_multiclass"].astype(np.float64)
-    class_names = [str(x) for x in npz["class_names"]]
-    benign_id = int(npz["benign_class_id"])
+    y_proba = npz["y_proba_multiclass"]
+    if metrics_key == "binary_transfer":
+        y_true = y_bin_true
+        y_pred = y_bin_pred
+        class_names = ["Benign", "Attack"]
+        benign_id = 0
+    else:
+        y_true = npz["y_true_multiclass"].astype(np.int64)
+        y_pred = npz["y_pred_multiclass"].astype(np.int64)
+        class_names = [str(x) for x in npz["class_names"]]
+        benign_id = int(npz["benign_class_id"])
 
     recomputed = compute_metrics(
         y_true,

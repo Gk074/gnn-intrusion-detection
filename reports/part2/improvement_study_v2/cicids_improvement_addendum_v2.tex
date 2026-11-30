@@ -1,0 +1,20 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\begin{document}
+\title{Part 2 Research Addendum V2: Reproducibility, Operational FPR, Zero-Shot Transfer, and Audit}
+\author{CS5814 Graph-Based Network Intrusion Detection}
+\date{}
+\maketitle
+\section{Independent Replicates, Operational FPR, Transfer, and Audit}
+This addendum documents fixed-sample vs. independent-sampling 3-seed replicates, XGBoost 500K calibration ($\tau^*=0.54$), operational FPR operating points ($0.1\%, 0.5\%, 1.0\%$), zero-shot cross-dataset transfer ($\text{CICIDS}\leftrightarrow\text{UNSW}$), minority-class error patterns, and the exact NumPy 2.x NEP 50 \texttt{float32} mechanism explaining the 0.002608 AP delta.
+\input{v2_tables/v2_table1_fixed_vs_independent_replicates.tex}
+\input{v2_tables/v2_table2_xgb_300k_vs_500k_test.tex}
+\input{v2_tables/v2_table3_operational_fpr_test.tex}
+\input{v2_tables/v2_table4_cross_dataset_v2_test.tex}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{v2_figures/v2_fig1_fixed_vs_independent_replicates.png}\caption{Fixed-sample vs. independent-sampling 3-seed replicates.}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{v2_figures/v2_fig2_pr_curves_and_fixed_fpr.png}\caption{Precision-recall curves and operational FPR recall.}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{v2_figures/v2_fig3_cross_dataset_v2_comparison.png}\caption{Updated zero-shot cross-dataset transfer.}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{v2_figures/v2_fig4_minority_per_class_f1_deltas.png}\caption{Per-class F1 deltas across regimes.}\end{figure*}
+\end{document}
