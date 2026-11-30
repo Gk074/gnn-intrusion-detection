@@ -22,7 +22,7 @@ from sklearn.metrics import confusion_matrix, precision_recall_curve
 from sklearn.preprocessing import LabelEncoder
 from sklearn.utils.class_weight import compute_class_weight
 
-from src.baselines.common import normalize_dataset_name, resolve_default_data_root, resolve_split_name
+from src.baselines.common import compute_sample_weights_from_alpha, normalize_dataset_name, resolve_default_data_root, resolve_split_name
 from src.baselines.data_loader import DataLoader
 from src.eval.metrics import compute_metrics, compute_proba_metrics
 from src.baselines.eval_utils import (
@@ -96,6 +96,7 @@ def main() -> None:
         default="balanced",
         help="Class weighting strategy ('balanced' or 'none').",
     )
+    parser.add_argument("--weight-alpha", type=float, default=None, help="Optional tempered inverse-frequency exponent alpha.")
     args = parser.parse_args()
 
     dataset_norm = normalize_dataset_name(args.dataset)
@@ -117,7 +118,9 @@ def main() -> None:
     y_train_enc = label_encoder.fit_transform(y_train_multi)
 
     # Compute per-sample class weights (balanced multiclass if requested)
-    if args.class_weight == "balanced":
+    if args.weight_alpha is not None:
+        sample_weight = compute_sample_weights_from_alpha(y_train_enc, num_classes=len(label_encoder.classes_), alpha=args.weight_alpha)
+    elif args.class_weight == "balanced":
         classes_in_train = np.unique(y_train_enc)
         class_weights = compute_class_weight(
             class_weight="balanced", classes=classes_in_train, y=y_train_enc
@@ -337,7 +340,8 @@ def main() -> None:
             "learning_rate": args.learning_rate,
             "workers": args.workers,
             "max_samples": args.max_samples,
-            "class_weight": args.class_weight,
+            "class_weight": args.class_weight if args.weight_alpha is None else f"alpha_{args.weight_alpha}",
+            "weight_alpha": args.weight_alpha,
             "sample_weighting": args.class_weight,
         },
         "git_commit": _git_commit_hash(),

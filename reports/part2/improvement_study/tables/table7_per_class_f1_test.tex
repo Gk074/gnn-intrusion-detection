@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Per-Class Test F1 Scores on Corrected CICIDS-2018 Episode Split (Seed 42 Baselines vs. Shiyi E-GraphSAGE+Attention).}
+\label{tab:cicids_per_class_f1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Class & Support & RF Wt 100K & RF Imp 500K & XGB Wt 100K & XGB Imp 300K & MLP Wt 100K & MLP Imp 300K & GNN Attn Full \\
+\midrule
+Benign & 4056177 & 0.8643 & 0.9948 & 0.8421 & 0.9933 & 0.7222 & 0.9957 & 0.9949 \\
+Bot & 22292 & 0.9769 & 0.9922 & 0.9988 & 0.9983 & 0.8121 & 0.9888 & 0.9996 \\
+Brute\_Force\_-Web & 327 & 0.0261 & 0.0427 & 0.0312 & 0.0785 & 0.0023 & 0.0000 & 0.3109 \\
+Brute\_Force\_-XSS & 92 & 0.2440 & 0.1889 & 0.0313 & 0.2341 & 0.0277 & 0.1430 & 0.1836 \\
+DDOS\_attack-HOIC & 206462 & 0.9638 & 0.9773 & 0.9999 & 0.9977 & 0.9972 & 0.9954 & 0.9997 \\
+DDOS\_attack-LOIC-UDP & 345 & 0.4848 & 0.4741 & 0.3193 & 0.4779 & 0.4262 & 0.4745 & 0.4050 \\
+DDoS\_attacks-LOIC-HTTP & 57716 & 0.9734 & 0.9930 & 0.9725 & 0.9929 & 0.7485 & 0.9687 & 0.9792 \\
+DoS\_attacks-GoldenEye & 6128 & 0.8677 & 0.8598 & 0.8187 & 0.7792 & 0.4667 & 0.7707 & 0.7930 \\
+DoS\_attacks-Hulk & 20009 & 0.9852 & 0.9898 & 0.9646 & 0.9485 & 0.9198 & 0.9692 & 0.9320 \\
+DoS\_attacks-SlowHTTPTest & 21110 & 0.2769 & 0.3888 & 0.2811 & 0.3014 & 0.5173 & 0.0000 & 0.1334 \\
+DoS\_attacks-Slowloris & 3583 & 0.4778 & 0.7556 & 0.0000 & 0.0000 & 0.0644 & 0.4421 & 0.9772 \\
+FTP-BruteForce & 38671 & 0.4504 & 0.4689 & 0.5867 & 0.3481 & 0.4062 & 0.7808 & 0.7470 \\
+Infilteration & 23157 & 0.0193 & 0.0089 & 0.0193 & 0.0143 & 0.0191 & 0.0000 & 0.3801 \\
+SQL\_Injection & 84 & 0.1759 & 0.1759 & 0.0488 & 0.1424 & 0.0026 & 0.0000 & 0.0000 \\
+SSH-Bruteforce & 18847 & 0.5983 & 0.6980 & 0.7258 & 0.7346 & 0.6649 & 0.9916 & 0.9993 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

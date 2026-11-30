@@ -1,0 +1,27 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\begin{document}
+\title{Controlled Improvement Study: Class Weighting, Threshold Calibration, and Budget Scaling on Episode-Split CICIDS-2018}
+\author{CS5814 Part 2 Evaluation Report}
+\date{}
+\maketitle
+\section{Root Cause Diagnosis of Weighted False-Positive Collapse}
+Earlier weighted Part~2 baselines used inverse-frequency weights ($\alpha=1.0$), which shifted predicted attack probability $P(\text{Attack}) = 1 - P(\text{Benign})$ above $0.5$ on more than $25\%$ of benign validation flows, lowering test Binary Precision to $0.189$--$0.289$ despite strong ranking (Binary AP $0.858$--$0.945$).
+\section{Experimental Findings}
+Applying validation-only threshold calibration $\tau^*$ or tempered inverse-frequency weighting ($\alpha=0.5$ for Random Forest/XGBoost; $\alpha=0.25$ for MLP) with moderate sample budgets (300K--500K flows) eliminates false-positive flooding and raises three-seed held-out test Binary F1 to $0.946$--$0.955$ while improving Macro F1.
+\input{tables/table1_weighted_vs_unweighted_test.tex}
+\input{tables/table2_threshold_calibration_test.tex}
+\input{tables/table3_weighting_alpha_sweep_val.tex}
+\input{tables/table4_budget_scaling_val.tex}
+\input{tables/table5_seed_stability_improved.tex}
+\input{tables/table6_final_gnn_vs_baselines.tex}
+\input{tables/table7_per_class_f1_test.tex}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{figures/fig1_threshold_precision_recall_fix.png}\caption{Validation threshold calibration recovery.}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{figures/fig2_weighting_alpha_sweep.png}\caption{Validation tempered weighting sweep.}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{figures/fig3_budget_scaling_curves.png}\caption{Validation budget scaling curves.}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{figures/fig4_confusion_matrices_weighted_vs_improved.png}\caption{Held-out test binary confusion matrices.}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{figures/fig5_gnn_vs_improved_baselines.png}\caption{Held-out test master comparison.}\end{figure*}
+\end{document}

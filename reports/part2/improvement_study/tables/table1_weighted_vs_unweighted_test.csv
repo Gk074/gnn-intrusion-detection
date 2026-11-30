@@ -1,0 +1,7 @@
+Model,Weighting,Accuracy,Macro_F1,Weighted_F1,Binary_Prec,Binary_Rec,Binary_F1,Binary_AP,Test_FP,Test_FN
+Random Forest,Weighted (balanced),0.772,0.559,0.8591,0.289,0.9145,0.4392,0.8578,942294,35790
+Random Forest,Unweighted (none),0.9757,0.5471,0.9727,0.9851,0.8543,0.9151,0.9524,5407,61023
+XGBoost,Weighted (balanced),0.7432,0.5093,0.8419,0.2683,0.9572,0.4191,0.9435,1093344,17925
+XGBoost,Unweighted (none),0.9612,0.3992,0.9556,0.9805,0.7246,0.8334,0.9484,6040,115333
+PyTorch MLP,Weighted (balanced),0.5966,0.4531,0.728,0.1891,0.9793,0.317,0.9449,1758987,8669
+PyTorch MLP,Unweighted (none),0.9851,0.4809,0.9806,0.983,0.9136,0.947,0.9529,6610,36185

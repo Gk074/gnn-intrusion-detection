@@ -130,6 +130,7 @@ def main() -> None:
         default=None,
         help="Optional directory to write results. If omitted, defaults to 'results/mlp_<dataset>'.",
     )
+    parser.add_argument("--weight-alpha", type=float, default=None, help="Optional tempered inverse-frequency exponent alpha.")
     args = parser.parse_args()
 
     # ---------------------------------------------------------------
@@ -149,7 +150,7 @@ def main() -> None:
     # Resolve the sub-directory name for the chosen dataset (UNSW or CICIDS).
     # ``resolve_split_name`` is defined in ``src.baselines.common`` and mirrors the
     # behaviour of the RF/XGB scripts.
-    from src.baselines.common import normalize_dataset_name, resolve_default_data_root, resolve_split_name
+    from src.baselines.common import compute_alpha_class_weights, normalize_dataset_name, resolve_default_data_root, resolve_split_name
 
     # Resolve the correct sub-directory based on the chosen dataset (UNSW or CICIDS).
     # ``resolve_split_name`` returns e.g. "graphs_unsw" which the ``DataLoader`` expects.
@@ -180,7 +181,11 @@ def main() -> None:
 
     # Compute per-class weights (balanced) matching the full output class space
     num_classes = len(loader.class_names)
-    if args.class_weight == "balanced":
+    if args.weight_alpha is not None:
+        weight_map = compute_alpha_class_weights(y_train_np, num_classes=num_classes, alpha=args.weight_alpha)
+        full_weights = np.asarray([weight_map[cid] for cid in range(num_classes)], dtype=np.float32)
+        criterion = nn.CrossEntropyLoss(weight=torch.from_numpy(full_weights))
+    elif args.class_weight == "balanced":
         present_classes = np.unique(y_train_np)
         raw_weights = compute_class_weight(
             class_weight="balanced", classes=present_classes, y=y_train_np
@@ -478,7 +483,8 @@ def main() -> None:
             "dropout": args.dropout,
             "hidden1": args.hidden1,
             "hidden2": args.hidden2,
-            "class_weight": args.class_weight,
+            "class_weight": args.class_weight if args.weight_alpha is None else f"alpha_{args.weight_alpha}",
+            "weight_alpha": args.weight_alpha,
         },
         "git_commit": _git_commit_hash(),
         "python_version": platform.python_version(),

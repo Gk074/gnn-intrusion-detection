@@ -40,7 +40,7 @@ from src.baselines.eval_utils import (
 from sklearn.metrics import confusion_matrix, precision_recall_curve
 from src.eval.metrics import compute_metrics, compute_proba_metrics
 from typing import Any, Dict
-from src.baselines.common import normalize_dataset_name, resolve_default_data_root, resolve_split_name
+from src.baselines.common import compute_sample_weights_from_alpha, normalize_dataset_name, resolve_default_data_root, resolve_split_name
 
 
 def _git_commit_hash() -> str:
@@ -104,6 +104,12 @@ def main() -> None:
         default="balanced_subsample",
         help="Class weighting strategy ('balanced_subsample', 'balanced', or 'none').",
     )
+    parser.add_argument(
+        "--weight-alpha",
+        type=float,
+        default=None,
+        help="Optional tempered inverse-frequency exponent alpha in (N / (K * count_c)) ** alpha.",
+    )
     args = parser.parse_args()
 
     # Resolve the output directory and guard against accidental overwrites.
@@ -128,7 +134,12 @@ def main() -> None:
     # ---------------------------------------------------------------------
     # Train the RandomForest model
     # ---------------------------------------------------------------------
-    rf_class_weight = None if args.class_weight == "none" else args.class_weight
+    rf_class_weight = None if (args.class_weight == "none" or args.weight_alpha is not None) else args.class_weight
+    sample_weight = (
+        compute_sample_weights_from_alpha(y_train_multi, num_classes=len(loader.class_names), alpha=args.weight_alpha)
+        if args.weight_alpha is not None
+        else None
+    )
     rf = RandomForestClassifier(
         n_estimators=args.n_estimators,
         max_depth=args.max_depth,
@@ -138,7 +149,7 @@ def main() -> None:
         random_state=args.seed,
     )
     start_train = time.time()
-    rf.fit(X_train, y_train_multi)
+    rf.fit(X_train, y_train_multi, sample_weight=sample_weight)
     train_time = time.time() - start_train
 
     # ---------------------------------------------------------------------
@@ -339,7 +350,8 @@ def main() -> None:
             "min_samples_leaf": args.min_samples_leaf,
             "workers": args.workers,
             "max_samples": args.max_samples,
-            "class_weight": args.class_weight,
+            "class_weight": args.class_weight if args.weight_alpha is None else f"alpha_{args.weight_alpha}",
+            "weight_alpha": args.weight_alpha,
         },
         "git_commit": _git_commit_hash(),
         "python_version": platform.python_version(),
